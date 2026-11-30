@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Code2, BookOpen, FolderOpen, Shield, Home } from 'lucide-react';
+import { Menu, X, Code2, BookOpen, FolderOpen, Shield, Home, Crown } from 'lucide-react';
+import { useMembership } from '../context/MembershipContext';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { isPlus } = useMembership();
 
   const links = [
     { to: '/', label: 'Ana Sayfa', icon: <Home size={18} /> },
     { to: '/projects', label: 'Projeler', icon: <FolderOpen size={18} /> },
     { to: '/lessons', label: 'Dersler', icon: <BookOpen size={18} /> },
+    { to: '/membership', label: 'Plus', icon: <Crown size={18} />, isPlus: true },
     { to: '/admin', label: 'Yönetici', icon: <Shield size={18} /> },
   ];
 
@@ -36,13 +39,18 @@ export default function Navbar() {
                 key={link.to}
                 to={link.to}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
-                  isActive(link.to)
+                  (link as any).isPlus
+                    ? 'bg-gradient-to-r from-amber-500/20 to-yellow-500/20 text-amber-300 border border-amber-500/20 hover:from-amber-500/30 hover:to-yellow-500/30'
+                    : isActive(link.to)
                     ? 'bg-white/10 text-white shadow-lg shadow-violet-500/10'
                     : 'text-gray-400 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {link.icon}
                 {link.label}
+                {(link as any).isPlus && isPlus && (
+                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                )}
               </Link>
             ))}
           </div>
@@ -73,13 +81,18 @@ export default function Navbar() {
                   to={link.to}
                   onClick={() => setIsOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                    isActive(link.to)
+                    (link as any).isPlus
+                      ? 'bg-gradient-to-r from-amber-500/10 to-yellow-500/10 text-amber-300 border border-amber-500/20'
+                      : isActive(link.to)
                       ? 'bg-white/10 text-white'
                       : 'text-gray-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   {link.icon}
                   {link.label}
+                  {(link as any).isPlus && isPlus && (
+                    <span className="ml-auto text-xs bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">Aktif</span>
+                  )}
                 </Link>
               ))}
             </div>

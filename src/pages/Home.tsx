@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { BookOpen, FolderOpen, Zap, ArrowRight, Sparkles, Code2, Cpu, Globe } from 'lucide-react';
-import { lessons, categories } from '../data/lessons';
+import { BookOpen, FolderOpen, Zap, ArrowRight, Sparkles, Code2, Cpu, Globe, Crown } from 'lucide-react';
+import { lessons, categories, TOTAL_LESSONS, PLUS_LESSONS_COUNT } from '../data/lessons';
 
 export default function Home() {
   const featuredLessons = lessons.slice(0, 6);
@@ -79,7 +79,7 @@ export default function Home() {
             className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-20"
           >
             {[
-              { value: '200+', label: 'Ders', icon: <BookOpen size={20} /> },
+              { value: `${TOTAL_LESSONS.toLocaleString()}+`, label: 'Ders', icon: <BookOpen size={20} /> },
               { value: '5', label: 'Kategori', icon: <Zap size={20} /> },
               { value: '∞', label: 'Proje', icon: <FolderOpen size={20} /> },
               { value: '24/7', label: 'Erişim', icon: <Globe size={20} /> },
@@ -128,7 +128,7 @@ export default function Home() {
                     {cat.icon}
                   </div>
                   <h3 className="text-white font-semibold mb-1">{cat.name}</h3>
-                  <p className="text-sm text-gray-400">{cat.count} Ders</p>
+                  <p className="text-sm text-gray-400">{cat.freeCount}+ Ücretsiz Ders</p>
                 </Link>
               </motion.div>
             ))}
@@ -220,7 +220,7 @@ export default function Home() {
                 Kodlamaya Bugün Başla!
               </h2>
               <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-                200+ ders ile Arduino'dan Python'a, JavaScript'ten web geliştirmeye kadar 
+                {TOTAL_LESSONS.toLocaleString()}+ ders ile Arduino'dan Python'a, JavaScript'ten web geliştirmeye kadar 
                 her şeyi öğren. Projelerini paylaş ve topluluğa katıl.
               </p>
               <Link
@@ -230,6 +230,66 @@ export default function Home() {
                 <Zap size={20} />
                 Hemen Başla
               </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Plus Membership Section */}
+      <section className="py-20 relative">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-amber-500/10 via-yellow-500/5 to-amber-500/10 border border-amber-500/20 overflow-hidden"
+          >
+            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-yellow-500/10 rounded-full blur-3xl" />
+            
+            <div className="relative z-10">
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 mb-4">
+                  <Crown size={16} className="text-amber-400" />
+                  <span className="text-sm text-amber-300">CodeHub Plus</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                  Tüm Derslerin Kilidini Aç!
+                </h2>
+                <p className="text-gray-300 max-w-xl mx-auto">
+                  Plus üyelik ile {PLUS_LESSONS_COUNT.toLocaleString()}+ özel derse, ileri seviye projelere 
+                  ve sertifika programına erişin.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <div className="text-2xl font-bold text-amber-400 mb-1">{TOTAL_LESSONS.toLocaleString()}+</div>
+                  <div className="text-sm text-gray-400">Toplam Ders</div>
+                </div>
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <div className="text-2xl font-bold text-white mb-1">5000+</div>
+                  <div className="text-sm text-gray-400">Video İçerik</div>
+                </div>
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <div className="text-2xl font-bold text-green-400 mb-1">₺0</div>
+                  <div className="text-sm text-gray-400">İndirim Kodu ile</div>
+                </div>
+              </div>
+
+              <div className="text-center">
+                <Link
+                  to="/membership"
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-amber-500 to-yellow-500 rounded-2xl text-black font-bold shadow-xl shadow-amber-500/25 hover:shadow-amber-500/50 transition-all duration-300 hover:scale-105"
+                >
+                  <Crown size={20} />
+                  Plus Üye Ol
+                  <ArrowRight size={18} />
+                </Link>
+                <p className="text-sm text-gray-400 mt-4">
+                  İndirim kodun var mı? <span className="text-amber-300">Ücretsiz üyelik kazan!</span>
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>

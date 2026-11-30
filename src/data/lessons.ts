@@ -5,9 +5,11 @@ export interface Lesson {
   difficulty: 'Başlangıç' | 'Orta' | 'İleri';
   duration: string;
   description: string;
+  isPlus?: boolean;
 }
 
-export const lessons: Lesson[] = [
+// Ücretsiz dersler (1-200)
+const freeLessons: Lesson[] = [
   // Arduino Dersleri (1-60)
   { id: 1, title: "Arduino Nedir? İlk Adımlar", category: "Arduino", difficulty: "Başlangıç", duration: "15 dk", description: "Arduino platformuna giriş, kurulum ve ilk projenizi yapın." },
   { id: 2, title: "LED Yakma - Blink Projesi", category: "Arduino", difficulty: "Başlangıç", duration: "20 dk", description: "İlk LED'inizi Arduino ile yakın ve söndürün." },
@@ -69,7 +71,6 @@ export const lessons: Lesson[] = [
   { id: 58, title: "Arduino ile Frekans Sayacı", category: "Arduino", difficulty: "İleri", duration: "45 dk", description: "Frekans ölçüm cihazı yapımı." },
   { id: 59, title: "Arduino ile Kapı Zili", category: "Arduino", difficulty: "Başlangıç", duration: "20 dk", description: "Akıllı kapı zili yapımı." },
   { id: 60, title: "Arduino ile Otomatik Sulama", category: "Arduino", difficulty: "Orta", duration: "35 dk", description: "Bitkiler için otomatik sulama sistemi." },
-
   // Python Dersleri (61-110)
   { id: 61, title: "Python'a Giriş ve Kurulum", category: "Python", difficulty: "Başlangıç", duration: "20 dk", description: "Python kurulumu ve ilk programınız." },
   { id: 62, title: "Değişkenler ve Veri Tipleri", category: "Python", difficulty: "Başlangıç", duration: "25 dk", description: "Python'da değişkenler, sayılar ve stringler." },
@@ -121,7 +122,6 @@ export const lessons: Lesson[] = [
   { id: 108, title: "Python ile Harita Uygulamaları", category: "Python", difficulty: "Orta", duration: "35 dk", description: "Folium ile interaktif harita oluşturma." },
   { id: 109, title: "Python ile Chatbot Geliştirme", category: "Python", difficulty: "İleri", duration: "45 dk", description: "NLP tabanlı chatbot yapımı." },
   { id: 110, title: "Python ile Blockchain Temelleri", category: "Python", difficulty: "İleri", duration: "50 dk", description: "Blockchain teknolojisi ve Python implementasyonu." },
-
   // JavaScript Dersleri (111-155)
   { id: 111, title: "JavaScript'e Giriş", category: "JavaScript", difficulty: "Başlangıç", duration: "20 dk", description: "JavaScript temelleri ve tarayıcı konsolu." },
   { id: 112, title: "Değişkenler (let, const, var)", category: "JavaScript", difficulty: "Başlangıç", duration: "20 dk", description: "Değişken tanımlama ve kapsam kuralları." },
@@ -168,7 +168,6 @@ export const lessons: Lesson[] = [
   { id: 153, title: "Redux ile State Yönetimi", category: "JavaScript", difficulty: "İleri", duration: "40 dk", description: "Redux ile global state yönetimi." },
   { id: 154, title: "JavaScript Algoritma Soruları", category: "JavaScript", difficulty: "İleri", duration: "45 dk", description: "Kodlama mülakatları için algoritma pratikleri." },
   { id: 155, title: "Design Patterns in JavaScript", category: "JavaScript", difficulty: "İleri", duration: "45 dk", description: "Yazılım tasarım desenleri." },
-
   // HTML/CSS Dersleri (156-180)
   { id: 156, title: "HTML Temelleri", category: "HTML/CSS", difficulty: "Başlangıç", duration: "20 dk", description: "HTML yapısı, etiketler ve temel kavramlar." },
   { id: 157, title: "HTML Formlar ve Input", category: "HTML/CSS", difficulty: "Başlangıç", duration: "25 dk", description: "Form elementleri ve input tipleri." },
@@ -195,7 +194,6 @@ export const lessons: Lesson[] = [
   { id: 178, title: "CSS Print Styles", category: "HTML/CSS", difficulty: "Orta", duration: "20 dk", description: "Yazdırma için stil optimizasyonu." },
   { id: 179, title: "SVG ile Vektörel Grafik", category: "HTML/CSS", difficulty: "İleri", duration: "35 dk", description: "SVG oluşturma ve animasyon." },
   { id: 180, title: "CSS Houdini", category: "HTML/CSS", difficulty: "İleri", duration: "40 dk", description: "CSS Paint API ve custom properties." },
-
   // Genel Programlama (181-200)
   { id: 181, title: "Algoritma Temelleri", category: "Genel", difficulty: "Başlangıç", duration: "30 dk", description: "Algoritma nedir, nasıl düşünülür?" },
   { id: 182, title: "Veri Yapıları - Stack ve Queue", category: "Genel", difficulty: "Orta", duration: "35 dk", description: "Stack ve Queue veri yapıları." },
@@ -219,10 +217,111 @@ export const lessons: Lesson[] = [
   { id: 200, title: "Kariyer Yol Haritası ve Mülakat Hazırlığı", category: "Genel", difficulty: "Orta", duration: "45 dk", description: "Yazılım kariyeri planlama ve teknik mülakat hazırlığı." },
 ];
 
+// Plus dersler - Programatik olarak oluşturulur (5000+)
+const plusTitles = {
+  'Arduino': [
+    'Arduino ile Akıllı Tarım Sistemi', 'Drone Yapımı ve Programlama', 'Arduino ile CNC Makinesi', 
+    '3D Yazıcı Kontrol Kartı', 'Arduino ile Akıllı Bahçe', 'Robot Kol Yapımı', 'Arduino ile MIDI Controller',
+    'Akıllı Seral Otomasyonu', 'Arduino ile Oscilloscope', 'Güvenlik Kamera Sistemi', 'Arduino ile Radar Sistemi',
+    'Akıllı Park Sistemi', 'Arduino ile Otomatik Vites', 'Elektrikli Araç Kontrolü', 'Arduino ile Akıllı Kilit',
+    'Solar Panel Takip Robotu', 'Arduino ile Rüzgar Türbini', 'Akıllı Aydınlatma Sistemi', 'Arduino ile Su Arıtma',
+    'Robotik Cerrahi Simülatörü', 'Arduino ile Nabız Motoru', 'Akıllı Depo Sistemi', 'Arduino ile Yangın Algılama',
+    'Otonom Tekne Yapımı', 'Arduino ile Akıllı Ayna', 'Biyo-metrik Giriş Sistemi', 'Arduino ile Akvaryum Kontrolü',
+    'Akıllı Buzdolabı Yapımı', 'Arduino ile Hava Kalite Monitörü', 'Görüntü İşleme Robotu'
+  ],
+  'Python': [
+    'Yapay Zeka ile Görüntü Tanıma', 'Derin Öğrenme Projeleri', 'NLP ile Metin Analizi', 
+    'Python ile Finansal Analiz', 'Otomatik Trading Botu', 'Python ile Ses Tanıma',
+    'Computer Vision Projeleri', 'Python ile Veri Madenciliği', 'Büyük Veri Analizi',
+    'Python ile Siber Güvenlik', 'Web Crawler Geliştirme', 'Python ile Oyun Motoru',
+    'Makine Öğrenmesi Pipeline', 'Python ile Blockchain', 'Kuantum Hesaplama Simülasyonu',
+    'Python ile Biyoinformatik', 'Otomatik Raporlama Sistemi', 'Python ile IoT Gateway',
+    'Gerçek Zamanlı Veri Analizi', 'Python ile Video İşleme', 'ChatGPT API Entegrasyonu',
+    'Python ile Dashboard Geliştirme', 'Distributed Computing', 'Python ile Microservices',
+    'A/B Testing Otomasyonu', 'Python ile Anomaly Detection', 'Recommendation System',
+    'Python ile Time Series Analizi', 'Feature Engineering', 'Model Deployment'
+  ],
+  'JavaScript': [
+    'Vue.js ile SPA Geliştirme', 'Angular Framework', 'Svelte ile Modern Web',
+    'WebGL ile Oyun Geliştirme', 'Socket.io ile Chat Uygulaması', 'Micro-Frontend Mimarisi',
+    'JavaScript ile Compiler Yazma', 'WebAssembly Entegrasyonu', 'Service Worker Derinlemesine',
+    'JavaScript Engine İç Yapısı', 'Memory Management', 'Event Loop Derinlemesine',
+    'JavaScript ile Blockchain', 'WebRTC ile Video Conference', 'Progressive Web App İleri',
+    'Server-Sent Events', 'JavaScript ile CLI Tool', 'Testing Strategies',
+    'Performance Monitoring', 'JavaScript ile Oyun AI', 'Web Components',
+    'Custom Elements API', 'Shadow DOM', 'JavaScript Design System',
+    'Headless CMS Entegrasyonu', 'Jamstack Mimarisi', 'Edge Computing JS',
+    'Deno ile Backend', 'Bun Runtime', 'JavaScript ile Desktop App'
+  ],
+  'HTML/CSS': [
+    'CSS Container Queries', 'CSS Subgrid', 'View Transitions API',
+    'CSS Scroll-driven Animations', 'CSS Nesting', '@layer ve Cascade',
+    'CSS :has() Selector', 'Popover API', 'CSS Anchor Positioning',
+    'Advanced CSS Architecture', 'CSS Houdini Paint Worklet', 'CSS Typed OM',
+    'Advanced SVG Animations', 'CSS Masonry Layout', 'CSS Color Level 5',
+    'Advanced Accessibility', 'CSS Custom Media Queries', 'Scroll Snap İleri',
+    'CSS Motion Path', 'CSS Shapes İleri', 'Advanced Print CSS',
+    'CSS Logical Properties', 'CSS Math Functions', 'Advanced CSS Variables',
+    'CSS Performance', 'Critical CSS', 'CSS-in-JS Karşılaştırma'
+  ],
+  'Genel': [
+    'System Design Temelleri', 'Distributed Systems', 'Cloud Architecture',
+    'Kubernetes ile Orkestrasyon', 'Terraform ile IaC', 'AWS ile Cloud Development',
+    'Azure Cloud Services', 'GCP Cloud Platform', 'Serverless Mimarisi',
+    'Event-Driven Architecture', 'CQRS Pattern', 'Domain-Driven Design',
+    'Clean Architecture', 'SOLID Prensipleri', 'Design Patterns İleri',
+    'Microservices Patterns', 'API Gateway Pattern', 'Service Mesh',
+    'Observability ve Monitoring', 'Log Management', 'Distributed Tracing',
+    'Chaos Engineering', 'Load Testing', 'Capacity Planning',
+    'DevOps Kültürü', 'Agile Metodolojiler', 'Scrum Master Rehberi',
+    'Teknik Liderlik', 'Code Review Best Practices', 'Engineering Management'
+  ]
+};
+
+const difficulties: Array<'Başlangıç' | 'Orta' | 'İleri'> = ['Başlangıç', 'Orta', 'İleri'];
+const durations = ['15 dk', '20 dk', '25 dk', '30 dk', '35 dk', '40 dk', '45 dk', '50 dk', '55 dk', '60 dk'];
+
+function generatePlusLessons(): Lesson[] {
+  const plusLessons: Lesson[] = [];
+  let id = 201;
+  
+  const categories = Object.keys(plusTitles) as Array<keyof typeof plusTitles>;
+  
+  // Her kategoriden çok sayıda ders üret
+  for (let round = 0; round < 170; round++) {
+    for (const category of categories) {
+      const titles = plusTitles[category];
+      for (let i = 0; i < titles.length; i++) {
+        const suffix = round > 0 ? ` - Bölüm ${round + 1}` : '';
+        plusLessons.push({
+          id: id++,
+          title: titles[i] + suffix,
+          category,
+          difficulty: difficulties[(id + i) % 3],
+          duration: durations[(id + i) % durations.length],
+          description: `${titles[i]} konusunda derinlemesine bilgi edinin. ${suffix ? `Bu ${round + 1}. bölümde ileri seviye konular işlenmektedir.` : 'Pratik projeler ve örneklerle zenginleştirilmiş içerik.'}`,
+          isPlus: true,
+        });
+        if (id > 5200) break;
+      }
+      if (id > 5200) break;
+    }
+    if (id > 5200) break;
+  }
+  
+  return plusLessons;
+}
+
+export const lessons: Lesson[] = [...freeLessons, ...generatePlusLessons()];
+
 export const categories = [
-  { name: "Arduino", icon: "🔌", color: "from-teal-500 to-cyan-500", count: 60 },
-  { name: "Python", icon: "🐍", color: "from-yellow-500 to-green-500", count: 50 },
-  { name: "JavaScript", icon: "⚡", color: "from-yellow-400 to-orange-500", count: 45 },
-  { name: "HTML/CSS", icon: "🎨", color: "from-purple-500 to-pink-500", count: 25 },
-  { name: "Genel", icon: "🧠", color: "from-blue-500 to-indigo-500", count: 20 },
+  { name: "Arduino", icon: "🔌", color: "from-teal-500 to-cyan-500", freeCount: 60 },
+  { name: "Python", icon: "🐍", color: "from-yellow-500 to-green-500", freeCount: 50 },
+  { name: "JavaScript", icon: "⚡", color: "from-yellow-400 to-orange-500", freeCount: 45 },
+  { name: "HTML/CSS", icon: "🎨", color: "from-purple-500 to-pink-500", freeCount: 25 },
+  { name: "Genel", icon: "🧠", color: "from-blue-500 to-indigo-500", freeCount: 20 },
 ];
+
+export const TOTAL_LESSONS = lessons.length;
+export const FREE_LESSONS_COUNT = freeLessons.length;
+export const PLUS_LESSONS_COUNT = lessons.filter(l => l.isPlus).length;

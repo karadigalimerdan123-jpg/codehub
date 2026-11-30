@@ -1,11 +1,14 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Clock, BookOpen, Code2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Clock, BookOpen, Code2, ChevronLeft, ChevronRight, Lock, Crown } from 'lucide-react';
 import { lessons } from '../data/lessons';
+import { useMembership } from '../context/MembershipContext';
 
 export default function LessonDetail() {
   const { id } = useParams();
+  const { isPlus } = useMembership();
   const lesson = lessons.find(l => l.id === Number(id));
+  const isLocked = lesson?.isPlus && !isPlus;
   
   if (!lesson) {
     return (
@@ -84,8 +87,30 @@ export default function LessonDetail() {
             </div>
           </div>
 
+          {/* Plus Lock Notice */}
+          {isLocked && (
+            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-amber-500/10 to-yellow-500/10 border border-amber-500/20 mb-6">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-2xl bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                  <Lock size={24} className="text-amber-400" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-white mb-1">Bu Ders Plus Üyelere Özeldir</h3>
+                  <p className="text-gray-300 text-sm mb-3">Bu derse erişmek için Plus üyeliğe ihtiyacınız var. İndirim kodunuz varsa ücretsiz aktif edebilirsiniz!</p>
+                  <Link
+                    to="/membership"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-semibold text-sm hover:scale-105 transition-transform"
+                  >
+                    <Crown size={16} />
+                    Plus Üye Ol
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Lesson Content Placeholder */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/10 mb-6">
+          <div className={`p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/10 mb-6 ${isLocked ? 'opacity-40 pointer-events-none' : ''}`}>
             <h2 className="text-xl font-bold text-white mb-4">Ders İçeriği</h2>
             <div className="space-y-4 text-gray-300">
               <p>Bu derste <strong className="text-white">{lesson.title}</strong> konusunu detaylı olarak öğreneceksiniz.</p>
