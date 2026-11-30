@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { MembershipProvider } from './context/MembershipContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import FloatingPlusButton from './components/FloatingPlusButton';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import Lessons from './pages/Lessons';
@@ -26,6 +27,7 @@ export default function App() {
             </Routes>
           </main>
           <Footer />
+          <FloatingPlusButton />
         </div>
       </Router>
     </MembershipProvider>

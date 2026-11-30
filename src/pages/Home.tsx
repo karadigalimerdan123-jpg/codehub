@@ -69,6 +69,31 @@ export default function Home() {
                 Projeleri Gör
               </Link>
             </div>
+
+            {/* Plus CTA - Hero'da */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="mt-8"
+            >
+              <Link
+                to="/membership"
+                className="group relative inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500/10 to-yellow-500/10 border border-amber-500/30 hover:border-amber-500/50 transition-all duration-300 hover:scale-105"
+              >
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-amber-500 to-yellow-500 rounded-2xl blur opacity-20 group-hover:opacity-40 transition-opacity" />
+                <div className="relative flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-yellow-500 flex items-center justify-center">
+                    <Crown size={16} className="text-black" />
+                  </div>
+                  <div className="text-left">
+                    <div className="text-sm font-bold text-amber-300">5000+ Dersin Kilidini Aç!</div>
+                    <div className="text-xs text-amber-400/70">İndirim kodu ile ücretsiz Plus üye ol</div>
+                  </div>
+                  <ArrowRight size={16} className="text-amber-400 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            </motion.div>
           </motion.div>
 
           {/* Stats */}
