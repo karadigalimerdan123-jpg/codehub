@@ -1,19 +1,17 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Code2, BookOpen, FolderOpen, Shield, Home, Crown } from 'lucide-react';
-import { useMembership } from '../context/MembershipContext';
+import { Menu, X, Code2, BookOpen, FolderOpen, Shield, Home, Sparkles } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const { isPlus } = useMembership();
 
   const links = [
     { to: '/', label: 'Ana Sayfa', icon: <Home size={18} /> },
     { to: '/projects', label: 'Projeler', icon: <FolderOpen size={18} /> },
     { to: '/lessons', label: 'Dersler', icon: <BookOpen size={18} /> },
-    { to: '/membership', label: 'Plus', icon: <Crown size={18} />, isPlus: true },
+    { to: '/membership', label: 'Ücretsiz', icon: <Sparkles size={18} />, isHighlight: true },
     { to: '/admin', label: 'Yönetici', icon: <Shield size={18} /> },
   ];
 
@@ -35,9 +33,9 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-1">
             {links.map((link) => {
-              const isPlusLink = (link as any).isPlus;
+              const isHighlight = (link as any).isHighlight;
               
-              if (isPlusLink) {
+              if (isHighlight) {
                 return (
                   <Link
                     key={link.to}
@@ -45,15 +43,12 @@ export default function Navbar() {
                     className="relative group ml-1"
                   >
                     {/* Glow effect */}
-                    <div className="absolute -inset-1 bg-gradient-to-r from-amber-500 to-yellow-500 rounded-xl blur opacity-40 group-hover:opacity-70 transition-opacity animate-pulse" />
-                    <div className={`relative flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold text-sm shadow-lg shadow-amber-500/25 hover:shadow-amber-500/50 transition-all duration-300 hover:scale-105 ${
-                      isActive(link.to) ? 'ring-2 ring-amber-300/50' : ''
+                    <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl blur opacity-40 group-hover:opacity-70 transition-opacity animate-pulse" />
+                    <div className={`relative flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold text-sm shadow-lg shadow-green-500/25 hover:shadow-green-500/50 transition-all duration-300 hover:scale-105 ${
+                      isActive(link.to) ? 'ring-2 ring-green-300/50' : ''
                     }`}>
-                      <Crown size={16} />
-                      <span>{isPlus ? 'Plus Aktif' : 'Plus'}</span>
-                      {isPlus && (
-                        <span className="w-2 h-2 rounded-full bg-green-600 border border-green-800 animate-pulse" />
-                      )}
+                      <Sparkles size={16} />
+                      <span>10.000+ Ücretsiz</span>
                     </div>
                   </Link>
                 );
@@ -97,19 +92,18 @@ export default function Navbar() {
           >
             <div className="px-4 py-3 space-y-1">
               {links.map((link) => {
-                const isPlusLink = (link as any).isPlus;
+                const isHighlight = (link as any).isHighlight;
                 
-                if (isPlusLink) {
+                if (isHighlight) {
                   return (
                     <Link
                       key={link.to}
                       to={link.to}
                       onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-500 text-black mt-1"
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-green-500 to-emerald-500 text-white mt-1"
                     >
-                      <Crown size={18} />
-                      {isPlus ? 'Plus Aktif ✓' : 'Plus Üye Ol'}
-                      {isPlus && <span className="ml-auto text-xs bg-green-500/30 text-green-200 px-2 py-0.5 rounded-full">Aktif</span>}
+                      <Sparkles size={18} />
+                      10.000+ Ücretsiz Ders
                     </Link>
                   );
                 }

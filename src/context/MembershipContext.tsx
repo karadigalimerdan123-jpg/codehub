@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, ReactNode } from 'react';
 
 interface MembershipContextType {
   isPlus: boolean;
@@ -11,60 +11,23 @@ interface MembershipContextType {
 
 const MembershipContext = createContext<MembershipContextType | undefined>(undefined);
 
-const VALID_DISCOUNT_CODES: Record<string, string> = {
-  'alimerdan': 'Tebrikler! %100 indirim uygulandı. Plus üyelik ücretsiz aktif edildi!',
-  'ALIMERDAN': 'Tebrikler! %100 indirim uygulandı. Plus üyelik ücretsiz aktif edildi!',
-  'ALİMERDAN': 'Tebrikler! %100 indirim uygulandı. Plus üyelik ücretsiz aktif edildi!',
-  'alimerdan2024': 'Tebrikler! %100 indirim uygulandı. Plus üyelik ücretsiz aktif edildi!',
-  'MERDAN': '%50 indirim uygulandı!',
-  'CODEHUB': '%25 indirim uygulandı!',
-};
-
 export function MembershipProvider({ children }: { children: ReactNode }) {
-  const [isPlus, setIsPlus] = useState(false);
-  const [discountApplied, setDiscountApplied] = useState(false);
-  const [discountMessage, setDiscountMessage] = useState('');
-
-  useEffect(() => {
-    const saved = localStorage.getItem('codehub_plus');
-    if (saved === 'true') {
-      setIsPlus(true);
-    }
-  }, []);
+  // Tüm dersler ücretsiz - Plus her zaman aktif
+  const isPlus = true;
+  const discountApplied = true;
+  const discountMessage = 'Tüm dersler ücretsiz!';
 
   const activatePlus = () => {
-    setIsPlus(true);
-    localStorage.setItem('codehub_plus', 'true');
+    // Artık gerekli değil - her şey ücretsiz
   };
 
   const deactivatePlus = () => {
-    setIsPlus(false);
-    setDiscountApplied(false);
-    setDiscountMessage('');
-    localStorage.removeItem('codehub_plus');
+    // Artık gerekli değil - her şey ücretsiz
   };
 
-  const applyDiscountCode = (code: string): boolean => {
-    const normalizedCode = code.trim().toLowerCase();
-    
-    if (normalizedCode === 'alimerdan' || normalizedCode === 'alimerdan2024') {
-      setDiscountApplied(true);
-      setDiscountMessage(VALID_DISCOUNT_CODES['alimerdan']);
-      activatePlus();
-      return true;
-    }
-    
-    if (VALID_DISCOUNT_CODES[code.trim()]) {
-      setDiscountApplied(true);
-      setDiscountMessage(VALID_DISCOUNT_CODES[code.trim()]);
-      if (code.trim() === 'MERDAN' || code.trim().toLowerCase() === 'merdan') {
-        activatePlus();
-      }
-      return true;
-    }
-
-    setDiscountMessage('Geçersiz indirim kodu!');
-    return false;
+  const applyDiscountCode = (_code: string): boolean => {
+    // Tüm dersler zaten ücretsiz
+    return true;
   };
 
   return (

@@ -40,7 +40,7 @@ export default function Footer() {
               <li><Link to="/" className="text-gray-400 hover:text-white text-sm transition-colors">Ana Sayfa</Link></li>
               <li><Link to="/projects" className="text-gray-400 hover:text-white text-sm transition-colors">Projeler</Link></li>
               <li><Link to="/lessons" className="text-gray-400 hover:text-white text-sm transition-colors">Dersler</Link></li>
-              <li><Link to="/membership" className="text-amber-400 hover:text-amber-300 text-sm transition-colors font-medium">👑 Plus Üyelik</Link></li>
+              <li><Link to="/membership" className="text-green-400 hover:text-green-300 text-sm transition-colors font-medium">✨ 10.000+ Ücretsiz Ders</Link></li>
               <li><Link to="/admin" className="text-gray-400 hover:text-white text-sm transition-colors">Yönetici Paneli</Link></li>
             </ul>
           </div>
