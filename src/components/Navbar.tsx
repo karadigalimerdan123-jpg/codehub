@@ -13,6 +13,7 @@ export default function Navbar() {
     { to: '/', label: 'Ana Sayfa', icon: <Home size={18} /> },
     { to: '/projects', label: 'Projeler', icon: <FolderOpen size={18} /> },
     { to: '/lessons', label: 'Dersler', icon: <BookOpen size={18} /> },
+    { to: '/membership', label: 'Plus', icon: <Crown size={18} />, isPlus: true },
     { to: '/admin', label: 'Yönetici', icon: <Shield size={18} /> },
   ];
 
@@ -33,36 +34,46 @@ export default function Navbar() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-1">
-            {links.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
-                  isActive(link.to)
-                    ? 'bg-white/10 text-white shadow-lg shadow-violet-500/10'
-                    : 'text-gray-400 hover:text-white hover:bg-white/5'
-                }`}
-              >
-                {link.icon}
-                {link.label}
-              </Link>
-            ))}
-            
-            {/* Plus Button - Çok belirgin */}
-            <Link
-              to="/membership"
-              className="relative ml-2 group"
-            >
-              {/* Glow effect */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-amber-500 to-yellow-500 rounded-xl blur opacity-40 group-hover:opacity-70 transition-opacity animate-pulse" />
-              <div className="relative flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold text-sm shadow-lg shadow-amber-500/25 hover:shadow-amber-500/50 transition-all duration-300 hover:scale-105">
-                <Crown size={16} className={isPlus ? "text-black" : "text-black"} />
-                <span>{isPlus ? 'Plus Aktif' : 'Plus Ol'}</span>
-                {isPlus && (
-                  <span className="w-2 h-2 rounded-full bg-green-500 border border-green-700 animate-pulse" />
-                )}
-              </div>
-            </Link>
+            {links.map((link) => {
+              const isPlusLink = (link as any).isPlus;
+              
+              if (isPlusLink) {
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="relative group ml-1"
+                  >
+                    {/* Glow effect */}
+                    <div className="absolute -inset-1 bg-gradient-to-r from-amber-500 to-yellow-500 rounded-xl blur opacity-40 group-hover:opacity-70 transition-opacity animate-pulse" />
+                    <div className={`relative flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-bold text-sm shadow-lg shadow-amber-500/25 hover:shadow-amber-500/50 transition-all duration-300 hover:scale-105 ${
+                      isActive(link.to) ? 'ring-2 ring-amber-300/50' : ''
+                    }`}>
+                      <Crown size={16} />
+                      <span>{isPlus ? 'Plus Aktif' : 'Plus'}</span>
+                      {isPlus && (
+                        <span className="w-2 h-2 rounded-full bg-green-600 border border-green-800 animate-pulse" />
+                      )}
+                    </div>
+                  </Link>
+                );
+              }
+              
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
+                    isActive(link.to)
+                      ? 'bg-white/10 text-white shadow-lg shadow-violet-500/10'
+                      : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {link.icon}
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Mobile Menu Button */}
@@ -85,32 +96,40 @@ export default function Navbar() {
             className="md:hidden bg-gray-900/95 backdrop-blur-xl border-b border-white/10"
           >
             <div className="px-4 py-3 space-y-1">
-              {links.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  onClick={() => setIsOpen(false)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                    isActive(link.to)
-                      ? 'bg-white/10 text-white'
-                      : 'text-gray-400 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  {link.icon}
-                  {link.label}
-                </Link>
-              ))}
-              
-              {/* Mobile Plus Button */}
-              <Link
-                to="/membership"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-500 text-black mt-2"
-              >
-                <Crown size={18} />
-                {isPlus ? 'Plus Aktif ✓' : 'Plus Üye Ol'}
-                {isPlus && <span className="ml-auto text-xs bg-green-500/30 text-green-200 px-2 py-0.5 rounded-full">Aktif</span>}
-              </Link>
+              {links.map((link) => {
+                const isPlusLink = (link as any).isPlus;
+                
+                if (isPlusLink) {
+                  return (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-yellow-500 text-black mt-1"
+                    >
+                      <Crown size={18} />
+                      {isPlus ? 'Plus Aktif ✓' : 'Plus Üye Ol'}
+                      {isPlus && <span className="ml-auto text-xs bg-green-500/30 text-green-200 px-2 py-0.5 rounded-full">Aktif</span>}
+                    </Link>
+                  );
+                }
+                
+                return (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    onClick={() => setIsOpen(false)}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                      isActive(link.to)
+                        ? 'bg-white/10 text-white'
+                        : 'text-gray-400 hover:text-white hover:bg-white/5'
+                    }`}
+                  >
+                    {link.icon}
+                    {link.label}
+                  </Link>
+                );
+              })}
             </div>
           </motion.div>
         )}
